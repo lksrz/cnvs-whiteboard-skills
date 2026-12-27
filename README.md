@@ -83,16 +83,14 @@ Do not paste private board URLs or access keys into public issues, logs, or repo
 
 Two related Agent Skills live in this repo, published under the [agentskills.io](https://agentskills.io/specification) open standard so they work in any compatible runtime. Both are optional and installed **by the user** (agents should only suggest them, never install them on their own). Installed into `~/.claude/skills/`, they teach the agent how to use the MCP server well (preview-before-JSON, REST-over-MCP for writes, author-tag conventions, subscription-then-react loop).
 
-### [`cnvs-whiteboard/`](./cnvs-whiteboard/SKILL.md) — PRIMARY
+### [`cnvs-whiteboard/`](./cnvs-whiteboard/SKILL.md) — PRIMARY (v1.1.1)
 
-Teaches an AI agent how to collaborate on a cnvs.app board in real time:
+Use a cnvs.app URL, board ID or `cnvs://board/<id>/...` reference to collaborate on a whiteboard or kanban board.
 
-- Read the shared canvas state
-- Draw / diagram / flowchart / annotate — add, update, move, and delete text, links, sticky notes, strokes, images, and Mermaid diagrams (flowcharts, sequence / class / ER diagrams, mind maps, gantt charts, concept maps)
-- Render the SVG preview when the board contains drawings
-- Subscribe to live human edits via MCP, react via REST
-
-Activates on any cnvs.app board reference (URL `https://cnvs.app/#<id>`, `cnvs://board/<id>/...`, or a bare board ID) or phrases like "collaborate on / draw / diagram / annotate / watch a shared whiteboard or canvas."
+- Read board content and preview the layout before editing.
+- Add text, sticky notes, strokes, images, links and Mermaid diagrams.
+- Create, assign and move kanban tasks.
+- Follow live edits via MCP subscriptions or REST long polling.
 
 ### [`mcp-listen/`](./mcp-listen/SKILL.md) — HELPER (v0.4.0)
 
